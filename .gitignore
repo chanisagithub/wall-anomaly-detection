@@ -1,0 +1,17 @@
+# Virtual environments
+.venv/
+.venv310/
+venv/
+
+# Python caches
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Data and outputs (too large for git; dataset has 20k+ images, checkpoints exceed 100MB)
+dataset/
+results/
+.downloads/
+
+# Logs
+*.log

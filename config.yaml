@@ -1,0 +1,34 @@
+# Wall Anomaly Detection - Central Configuration
+# Edit these values to tune the system
+project:
+  name: wall_anomaly_detection
+  root: E:/Akash/Testing Model/wall_anomaly
+dataset:
+  name: wall
+  root: dataset
+  normal_dir: train/good
+  abnormal_dir: test/defect
+  test_split_mode: from_dir
+  image_size: [512, 512]       # increase to [512,512] for finer detail (slower)
+  train_batch_size: 32
+  eval_batch_size: 32
+  num_workers: 0
+  max_train_images: 400       # PatchCore stores patch features; keep this practical for laptop GPU memory
+  max_eval_images_per_class: 300
+model:
+  backbone: wide_resnet50_2    # options: wide_resnet50_2 | resnet50 | efficientnet_b4
+  layers: [layer2, layer3]     # CNN layers to extract features from
+  coreset_sampling_ratio: 0.1  # fraction of features kept in memory bank
+  num_neighbors: 9             # k for nearest-neighbour anomaly scoring
+training:
+  accelerator: gpu             # change to cpu if no GPU available
+  devices: 1
+  seed: 42
+evaluation:
+  threshold_method: adaptive   # adaptive = auto-find best threshold on val set
+  metrics: [auroc, f1score, precision, recall]
+output:
+  save_images: true
+  image_save_path: results/images
+  checkpoint_path: results/checkpoints/model.ckpt
+  metrics_path: results/metrics
