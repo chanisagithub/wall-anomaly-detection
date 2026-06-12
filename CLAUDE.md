@@ -14,11 +14,11 @@ There are three venvs at the root. Only `.venv310` works; `.venv` and `venv` are
 & ".venv310\Scripts\python.exe" <script>
 ```
 
-The docs and the real environment disagree. README.md, requirements.txt, and setup_check.py pin Python 3.10 / torch 2.0.1+cu118 / anomalib 1.1.0, but `.venv310` actually contains Python 3.12.7, torch 2.11.0+cu128, and anomalib 2.5.0 — and that is what training has been run with (see `train_output.log`). Consequences:
+The project targets Python 3.12 / torch 2.11+cu128 / anomalib 2.5.0, which is what `.venv310` contains and what README.md, requirements.txt, and setup_check.py now document (despite the venv's misleading "310" name). Notes:
 
-- `setup_check.py` will report FAIL on its Python/torch/anomalib version checks even though the environment works. Its folder/image-count checks are still meaningful.
-- The compatibility shims at the top of `train.py` (`apply_torchvision_v2_compatibility`, `apply_anomalib_windows_workspace_compatibility`) were written for anomalib 1.1.0 / torchvision 0.15. They are defensively `hasattr`-guarded so they no-op on the newer versions — don't remove them without deciding which version set the project actually targets.
-- Don't pin new code to the requirements.txt versions; match what's installed in `.venv310`.
+- The compatibility shims at the top of `train.py` (`apply_torchvision_v2_compatibility`, `apply_anomalib_windows_workspace_compatibility`) were written for anomalib 1.1.0 / torchvision 0.15. They are defensively `hasattr`-guarded so they no-op on the current versions and are kept for safety.
+- In anomalib 2.x, resize + ImageNet normalization happen **inside the model** via its PreProcessor (applied in `forward`). `train.py` passes a pre-processor built from `dataset.image_size`, and it is saved into the checkpoint. `detect.py`/`evaluate.py` must therefore feed raw 0-1 tensors — adding manual normalization double-normalizes and makes every patch look anomalous.
+- `wall_anomaly_kaggle.ipynb` still pins the old anomalib 1.1.0 stack and is unmaintained relative to the scripts.
 
 The machine may not have a working CUDA GPU — prior training ran on CPU (`select_runtime` falls back automatically with a warning).
 

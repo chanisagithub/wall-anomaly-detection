@@ -31,32 +31,32 @@ def main() -> None:
     total = 9
 
     # Check the Python interpreter version expected by the pinned dependency set.
-    py_ok = sys.version_info.major == 3 and sys.version_info.minor == 10
+    py_ok = sys.version_info.major == 3 and sys.version_info.minor == 12
     passed += print_result(
         py_ok,
-        "Python 3.10",
-        f"found {sys.version.split()[0]}" if py_ok else "install Python 3.10.x and recreate the environment",
+        "Python 3.12",
+        f"found {sys.version.split()[0]}" if py_ok else "install Python 3.12.x and recreate the environment",
     )
 
     # Check PyTorch and its CUDA build status before Anomalib training is attempted.
     try:
         import torch
 
-        torch_ok = torch.__version__.startswith("2.0.")
+        torch_ok = torch.__version__.startswith("2.")
         passed += print_result(
             torch_ok,
-            "PyTorch 2.0.x",
-            f"found {torch.__version__}" if torch_ok else "install torch==2.0.1 with the CUDA 11.8 command in README.md",
+            "PyTorch 2.x",
+            f"found {torch.__version__}" if torch_ok else "install torch==2.11.0 with the CUDA 12.8 command in README.md",
         )
         cuda_ok = torch.cuda.is_available()
         gpu_name = torch.cuda.get_device_name(0) if cuda_ok else ""
         passed += print_result(
             cuda_ok,
             "CUDA GPU",
-            f"available: {gpu_name}" if cuda_ok else "reinstall PyTorch with CUDA 11.8 using the README.md command",
+            f"available: {gpu_name}" if cuda_ok else "reinstall PyTorch with CUDA 12.8 using the README.md command",
         )
     except Exception as exc:
-        passed += print_result(False, "PyTorch 2.0.x", f"install torch==2.0.1 first; import error: {exc}")
+        passed += print_result(False, "PyTorch 2.x", f"install torch==2.11.0 first; import error: {exc}")
         passed += print_result(False, "CUDA GPU", "PyTorch is not importable, so CUDA cannot be checked")
 
     # Check Anomalib version compatibility with the API used by the project scripts.
@@ -64,14 +64,14 @@ def main() -> None:
         import anomalib
 
         version = getattr(anomalib, "__version__", "unknown")
-        anomalib_ok = str(version).startswith("1.1.")
+        anomalib_ok = str(version).startswith("2.")
         passed += print_result(
             anomalib_ok,
-            "Anomalib 1.1.x",
-            f"found {version}" if anomalib_ok else "run pip install anomalib==1.1.0",
+            "Anomalib 2.x",
+            f"found {version}" if anomalib_ok else "run pip install anomalib==2.5.0",
         )
     except Exception as exc:
-        passed += print_result(False, "Anomalib 1.1.x", f"run pip install anomalib==1.1.0; import error: {exc}")
+        passed += print_result(False, "Anomalib 2.x", f"run pip install anomalib==2.5.0; import error: {exc}")
 
     # Check OpenCV because it is needed by Anomalib visualisation and image utilities.
     try:
@@ -79,7 +79,7 @@ def main() -> None:
 
         passed += print_result(True, "OpenCV", "cv2 imported successfully")
     except Exception as exc:
-        passed += print_result(False, "OpenCV", f"run pip install opencv-python==4.8.1.78; import error: {exc}")
+        passed += print_result(False, "OpenCV", f"run pip install opencv-python==4.13.0.92; import error: {exc}")
 
     # Check required dataset folders and minimum image counts.
     train_good = project_root / "dataset" / "wall" / "train" / "good"

@@ -4,26 +4,27 @@ This project trains a PatchCore anomaly detector for wall surface inspection. It
 
 ## Quick Start
 
-1. Install PyTorch:
-   `pip install torch==2.0.1 torchvision==0.15.2 --index-url https://download.pytorch.org/whl/cu118`
-2. Install project dependencies:
+1. Create a virtual environment with Python 3.12.
+2. Install PyTorch:
+   `pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128`
+3. Install project dependencies:
    `pip install -r requirements.txt`
-3. Take photos and place them in the correct dataset folders.
-4. Run the setup checker:
+4. Take photos and place them in the correct dataset folders.
+5. Run the setup checker:
    `python setup_check.py`
-5. Train the model:
+6. Train the model:
    `python train.py`
 
 ## PyTorch Installation
 
 ```powershell
-pip install torch==2.0.1 torchvision==0.15.2 --index-url https://download.pytorch.org/whl/cu118
+pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
 ```
 
 ## Folder Structure
 
 ```text
-C:\wall_anomaly\
+wall_anomaly\
 |-- dataset\
 |   |-- wall\
 |       |-- train\
@@ -69,7 +70,7 @@ AUROC measures how well anomaly scores separate normal and defect images across 
 
 | Problem | Likely cause | Fix |
 | --- | --- | --- |
-| `torch.cuda.is_available()` is false | CPU-only PyTorch is installed | Reinstall PyTorch with the CUDA 11.8 command above |
+| `torch.cuda.is_available()` is false | CPU-only PyTorch is installed | Reinstall PyTorch with the CUDA 12.8 command above |
 | `ModuleNotFoundError: anomalib` | Dependencies are missing | Run `pip install -r requirements.txt` |
 | `Model checkpoint not found` | Detection was run before training | Run `python train.py` first |
 | Setup check says too few images | Dataset folders are empty or underfilled | Add at least 30 train normal images and 5 defect test images |

@@ -1,19 +1,16 @@
-# Wall Anomaly Detection - Pinned Dependencies
+# Wall Anomaly Detection - Pinned Dependencies (Python 3.12)
 # Install with: pip install -r requirements.txt
 # PyTorch must be installed FIRST via the separate torch command (see README)
-anomalib==1.1.0
-opencv-python==4.8.1.78
-matplotlib==3.7.2
-pillow==10.0.0
-pandas==2.0.3
-scikit-learn==1.3.0
-imgaug==0.4.0
-tqdm==4.66.1
-pyyaml==6.0.1
-lightning==2.0.9
-timm==0.9.5
-einops==0.6.1
-kornia==0.6.12
+anomalib==2.5.0
+opencv-python==4.13.0.92
+matplotlib==3.10.9
+pillow==12.2.0
+pandas==3.0.3
+scikit-learn==1.9.0
+tqdm==4.68.1
+pyyaml==6.0.3
+lightning==2.6.5
+timm==1.0.27
+einops==0.8.2
+kornia==0.8.3
 omegaconf==2.3.0
-FrEIA==0.2
-open-clip-torch==2.24.0
